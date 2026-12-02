@@ -78,16 +78,22 @@ h3 { font-size: 1.25rem; }
 .section { padding-block: 46px; scroll-margin-top: 16px; }
 .currencies { border-top: 1px solid var(--line); }
 .why, .faq { border-top: 1px solid var(--line); padding-block: clamp(44px, 6vw, 72px); }
-.facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(26px, 4vw, 40px); border-block: 1px solid var(--line); }
-.fact { padding: clamp(20px, 2.6vw, 30px) clamp(14px, 2vw, 26px); }
-.fact + .fact { border-left: 1px solid var(--line); }
-.fact strong { display: block; font-size: clamp(1.75rem, 3.6vw, 2.75rem); letter-spacing: -.042em; line-height: 1; }
-.fact span { display: block; margin-top: 10px; color: var(--muted); font-size: .95rem; }
-.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: clamp(14px, 1.6vw, 20px); margin-top: clamp(26px, 4vw, 40px); }
-.why-grid li { padding: clamp(24px, 2.8vw, 34px) clamp(22px, 2.6vw, 32px); border: 1px solid var(--line); border-radius: 16px; background: #fff; }
-.why-grid li::before { content: ""; display: block; width: 30px; height: 4px; margin-bottom: 18px; border-radius: 2px; background: var(--yellow); }
-.why-grid h3 { font-size: 1.2rem; }
-.why-grid p { max-width: 48ch; margin-top: 11px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(26px, 4vw, 40px); border-radius: 18px; background: var(--ink); overflow: hidden; }
+.fact { padding: clamp(22px, 2.8vw, 32px) clamp(16px, 2.2vw, 28px); }
+.fact + .fact { box-shadow: inset 1px 0 0 #ffffff1f; }
+.fact strong { display: block; color: var(--yellow); font-size: clamp(1.8rem, 3.6vw, 2.7rem); letter-spacing: -.042em; line-height: 1; }
+.fact span { display: block; margin-top: 10px; color: #cfcfc8; font-size: .95rem; }
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(12px, 1.4vw, 16px); margin-top: clamp(16px, 2vw, 22px); align-items: start; }
+.why-grid li { border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.why-grid li:hover { border-color: #c9c3a2; }
+.why-grid summary { display: flex; align-items: center; gap: 13px; padding: clamp(18px, 2.2vw, 24px) clamp(20px, 2.4vw, 28px); cursor: pointer; list-style: none; }
+.why-grid summary::-webkit-details-marker { display: none; }
+.why-grid summary::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 1px #d9c400; }
+.why-grid summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-left: 2px; border-right: 2px solid #8a8a80; border-bottom: 2px solid #8a8a80; transform: translateY(-3px) rotate(45deg); transition: transform .22s ease, border-color .22s ease; }
+.why-grid summary:hover::after { border-color: var(--ink); }
+.why-grid details[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.why-grid h3 { font-size: 1.14rem; }
+.why-grid p { max-width: 52ch; padding: 0 clamp(20px, 2.4vw, 28px) clamp(20px, 2.4vw, 26px); color: var(--muted); }
 .faq-list { margin-top: clamp(22px, 3vw, 34px); border-top: 1px solid var(--line); }
 .faq-list details { border-bottom: 1px solid var(--line); }
 .faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; padding-block: 15px; font-size: 1.06rem; font-weight: 700; cursor: pointer; list-style: none; }
@@ -99,9 +105,10 @@ h3 { font-size: 1.25rem; }
 .faq-list a { font-weight: 700; text-decoration: underline; white-space: nowrap; }
 @media (max-width: 760px) {
   .facts { grid-template-columns: 1fr 1fr; }
-  .fact + .fact { border-left: 0; }
-  .fact:nth-child(even) { border-left: 1px solid var(--line); }
-  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .fact + .fact { box-shadow: none; }
+  .fact:nth-child(even) { box-shadow: inset 1px 0 0 #ffffff1f; }
+  .fact:nth-child(n+3) { box-shadow: inset 0 1px 0 #ffffff1f; }
+  .fact:nth-child(4) { box-shadow: inset 1px 0 0 #ffffff1f, inset 0 1px 0 #ffffff1f; }
 }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-block: 34px; }
 .footer-inner p { max-width: 59ch; color: #deded8; margin-top: 12px; }
@@ -199,7 +206,7 @@ h3 { font-size: 1.25rem; }
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <h1>Обмін валют <em>у Чернівцях та області</em></h1>
-          <p class="intro">Купівля та продаж валюти в Чернівцях та області. Зателефонуйте, і ми підкажемо курс та умови обміну.</p>
+          <p class="intro">Купівля та продаж готівкової валюти в Чернівцях та області. Зателефонуйте, і ми підкажемо курс та умови обміну.</p>
           <div class="actions">
             <a class="button yellow" href="tel:+380662910071">Зателефонувати</a>
             <a class="button outline" href="#currencies">Які валюти обмінюємо</a>
@@ -225,27 +232,35 @@ h3 { font-size: 1.25rem; }
     <section class="wrap section why" id="why" aria-labelledby="why-title">
       <h2 id="why-title">Чому обирають Mops Money</h2>
       <ul class="facts">
-        <li class="fact"><strong>2014</strong><span>рік, з якого ми працюємо</span></li>
+        <li class="fact"><strong>10+</strong><span>років на ринку</span></li>
         <li class="fact"><strong>24/7</strong><span>цілодобово</span></li>
         <li class="fact"><strong>7</strong><span>валют для обміну</span></li>
         <li class="fact"><strong>Чернівці</strong><span>та область</span></li>
       </ul>
       <ul class="why-grid">
         <li>
-          <h3>Зрозумілі умови</h3>
-          <p>Курс і суму до видачі ви чуєте до того, як передасте гроші. Жодних перерахунків у кінці операції.</p>
+          <details>
+            <summary><h3>Зрозумілі умови</h3></summary>
+            <p>Курс і суму до видачі ви чуєте до того, як передасте гроші. Жодних перерахунків у кінці операції.</p>
+          </details>
         </li>
         <li>
-          <h3>Конфіденційність</h3>
-          <p>Інформацію про клієнта та його операцію ми не розголошуємо. Це внутрішнє правило для кожного касира.</p>
+          <details>
+            <summary><h3>Конфіденційність</h3></summary>
+            <p>Інформацію про клієнта та його операцію ми не розголошуємо. Це внутрішнє правило для кожного касира.</p>
+          </details>
         </li>
         <li>
-          <h3>Досвід з 2014 року</h3>
-          <p>За ці роки ми виросли з однієї точки до мережі пунктів обміну в Чернівцях та області.</p>
+          <details>
+            <summary><h3>Досвід з 2014 року</h3></summary>
+            <p>За ці роки ми виросли з однієї точки до мережі пунктів обміну в Чернівцях та області.</p>
+          </details>
         </li>
         <li>
-          <h3>Офіційно</h3>
-          <p>Mops Money є офіційно зареєстрованим брендом. Працюємо відповідно до вимог законодавства.</p>
+          <details>
+            <summary><h3>Офіційно</h3></summary>
+            <p>Mops Money є офіційно зареєстрованим брендом. Працюємо відповідно до вимог законодавства.</p>
+          </details>
         </li>
       </ul>
     </section>
